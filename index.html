@@ -22,14 +22,13 @@
 
     <style>
     /*
-      Palette rule: cool (navy/sky) carries the interface, warm (toffee) is reserved
-      for ONE deliberate accent role (the Grounding axis) so it reads as intentional
-      contrast rather than noise. Crimson stays a rare highlight (awards/Update).
+      Palette rule: cool (navy/sky) carries the interface (incl. the Reliability axis).
+      Crimson stays a rare highlight (awards / the Self-evolving axis).
       --navy:      #2A5C9A  (anchor — headings, primary text accents)
       --sky:       #5B9BC4  (light blue — links, hovers, tags, borders: the interface accent)
       --sky-tint:  #E6F1F8  (pale blue — backgrounds, separators, tints)
-      --toffee:    #A8744F  (warm brown — reserved for Grounding only, the one warm note)
-      --crimson:   #9B2335  (deep crimson — awards / Update highlight)
+      --toffee:    #A8744F  (warm brown — the Efficiency axis)
+      --crimson:   #9B2335  (deep crimson — awards / Self-evolving highlight)
       Sharpness: pure white bg + strong typography + pill buttons + left-bar accent
     */
 
@@ -72,7 +71,7 @@
     .bio-text { flex: 1; }
     .bio-photo {
       flex-shrink: 0;
-      width: 180px;
+      width: 200px;
     }
     .bio-photo img {
       width: 100%;
@@ -83,7 +82,7 @@
       font-size: 32px;
       font-weight: 700;
       color: #2A5C9A;
-      margin: 0 0 12px 0;
+      margin: 0 0 8px 0;
       padding: 0;
       letter-spacing: -0.4px;
     }
@@ -94,7 +93,7 @@
     }
 
     .links {
-      margin-top: 14px;
+      margin-top: 8px;
       font-size: 14px;
     }
     .links a { margin-right: 4px; }
@@ -284,78 +283,82 @@
     }
     .vision-thesis strong { color: #2A5C9A; }
 
-    /* ── Humanoid cognition goal, split: aspiration text ↔ Detroit: Become Human video ── */
+    /* ── Humanoid cognition goal: aspiration text + 1x3 image row (images/goal-*.jpg; emoji shown if a file is missing) ── */
     .goal-split {
       margin: 22px 0 0 0;
       display: flex;
-      gap: 16px;
-      align-items: stretch;
-    }
-    .goal-split-col {
-      flex: 1;
-      display: flex;
       flex-direction: column;
       gap: 8px;
-      min-width: 0;
     }
-    .goal-split-col .eg-tag {
+    .goal-split .eg-tag {
       font-size: 16.9px;
       font-weight: 700;
       color: #2A5C9A;
     }
-    .goal-split-col .eg-desc {
+    .goal-split .eg-desc {
       font-size: 12px;
       color: #555555;
       line-height: 1.6;
     }
     .goal-collage {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-top: 4px;
     }
     .gc-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 12px 4px;
-      border-radius: 8px;
-      background: #E6F1F8;
-      font-size: 22px;
-    }
-    .gc-tile small {
-      font-size: 9.5px;
-      color: #777777;
-    }
-    .goal-split-video {
-      gap: 6px;
-    }
-    .video-embed {
       position: relative;
-      width: 100%;
-      padding-top: 56.25%;
+      margin: 0;
+      aspect-ratio: 16 / 9;
       border-radius: 8px;
       overflow: hidden;
-      background: #000000;
+      background: #E6F1F8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .video-embed iframe {
+    .gc-tile .gc-emoji { font-size: 34px; }
+    .gc-tile img {
       position: absolute;
-      top: 0; left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
-      border: 0;
+      object-fit: cover;
+      transition: transform 0.35s ease;
     }
-    .video-caption {
-      font-size: 10.5px;
-      color: #999999;
-      text-align: center;
+    .gc-tile:hover img { transform: scale(1.05); }
+    @media (prefers-reduced-motion: reduce) {
+      .gc-tile img { transition: none; }
+      .gc-tile:hover img { transform: none; }
+    }
+    .gc-tile figcaption small { display: block; font-size: 10.5px; font-weight: 400; opacity: 0.92; margin-top: 1px; }
+    .gc-tile figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 26px 12px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
     }
     @media (max-width: 600px) {
-      .goal-split { flex-direction: column; }
+      .goal-collage { grid-template-columns: 1fr; }
     }
+    .goal-credit { font-size: 9.5px; line-height: 1.5; color: #aaaaaa; }
+    .goal-credit a { color: #999999; text-decoration: underline; }
+    .rq-list {
+      margin: 0 0 14px 0;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #333333;
+    }
+    .rq-list li { margin-bottom: 6px; }
+    .rq-list ul { margin: 4px 0 0 0; padding-left: 18px; }
+    .rq-list ul strong { color: #333333; }
+    .rq-list strong { color: #2A5C9A; }
 
-    /* ── Loop diagram (between the two vision paragraphs) — three equal cards, like the original vision cards ── */
+    /* ── Loop diagram (between the two vision paragraphs) — three cards: Self-evolving, Efficiency, Reliability (safety, interpretability) ── */
     .loop-dia {
       display: flex;
       gap: 12px;
@@ -368,17 +371,18 @@
       padding: 10px 12px;
       background: #ffffff;
     }
-    .loop-dia .ld-card.c-rep    { border-top: 2px solid #2A5C9A; }
-    .loop-dia .ld-card.c-ground { border-top: 2px solid #A8744F; }
-    .loop-dia .ld-card.c-update { border-top: 2px solid #9B2335; }
+    .loop-dia .ld-card.c-evolve { border-top: 2px solid #9B2335; }
+    .loop-dia .ld-card.c-eff    { border-top: 2px solid #A8744F; }
+    .loop-dia .ld-card.c-rel    { border-top: 2px solid #2A5C9A; }
     .loop-dia .ld-title {
       font-size: 12.5px;
       font-weight: 700;
       margin-bottom: 3px;
     }
-    .loop-dia .c-rep    .ld-title { color: #2A5C9A; }
-    .loop-dia .c-ground .ld-title { color: #A8744F; }
-    .loop-dia .c-update .ld-title { color: #9B2335; }
+    .loop-dia .c-evolve .ld-title { color: #9B2335; }
+    .loop-dia .c-eff    .ld-title { color: #A8744F; }
+    .loop-dia .c-rel    .ld-title { color: #2A5C9A; }
+    .loop-dia .ld-desc strong { color: #555555; }
     .loop-dia .ld-desc {
       font-size: 11.5px;
       color: #777777;
@@ -405,9 +409,10 @@
       padding: 2px 8px;
       border-radius: 3px;
     }
-    .thesis-tag.axis.t-rep    { color: #2A5C9A; background: #E4ECF7; }
-    .thesis-tag.axis.t-ground { color: #A8744F; background: #E6F1F8; }
-    .thesis-tag.axis.t-update { color: #9B2335; background: #F7E3E6; }
+    .thesis-tag.axis.t-evolve { color: #9B2335; background: #F7E3E6; }
+    .thesis-tag.axis.t-eff    { color: #A8744F; background: #F5ECE4; }
+    .thesis-tag.axis.t-rel    { color: #2A5C9A; background: #E4ECF7; }
+    .rq-list .thesis-tag { margin-right: 4px; vertical-align: 1px; }
     .thesis-tag.modality {
       color: #7FA0B8;
       font-weight: 600;
@@ -585,6 +590,10 @@
     .more-details summary { cursor: pointer; color: #2A5C9A; font-weight: 500; padding: 5px 0; }
     .more-details[open] > summary { margin-bottom: 12px; }
     .more-details p { margin-top: 10px; }
+    .bio-more { margin: 6px 0 0 0; font-size: 12.5px; }
+    .bio-more summary { font-size: 12.5px; color: #777777; padding: 3px 0; }
+    .bio-more[open] > summary { margin-bottom: 0; }
+    .bio-text .bio-more p { font-size: 12.5px; line-height: 1.55; color: #555555; margin: 2px 0 0 0; }
     summary:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #2A5C9A; outline-offset: 4px; }
     .navbar .blog-nav { padding: 10px 15px; margin-left: auto; white-space: nowrap; font-weight: 600; }
     </style>
@@ -597,8 +606,15 @@
       <div class="bio">
         <div class="bio-text">
           <h1 class="name">Jisu Han</h1>
-          <p>Ph.D. student in AI at <a href="https://www.snu.ac.kr/">Seoul National University</a>, advised by <a href="https://scholar.google.com/citations?user=lQlioBoAAAAJ&amp;hl=en">Taesup Moon</a> at <a href="http://mindlab-snu.notion.site">M.IN.D Lab</a>.</p>
-          <details class="more-details"><summary>More about me</summary>
+          <p>Hi! I'm a second-year Ph.D. student in AI at <a href="https://www.snu.ac.kr/">Seoul National University</a>, advised by <a href="https://scholar.google.com/citations?user=lQlioBoAAAAJ&amp;hl=en">Taesup Moon</a> at <a href="http://mindlab-snu.notion.site">M.IN.D Lab</a>. Feel free to reach out!</p>
+          <div class="links">
+            <a href="mailto:jshcdi@snu.ac.kr">Mail</a> <span class="sep">/</span>
+            <a href="https://github.com/JisuHann">Github</a> <span class="sep">/</span>
+            <a href="https://www.linkedin.com/in/jisu-han-/">LinkedIn</a> <span class="sep">/</span>
+            <a href="https://scholar.google.com/citations?hl=ko&user=WWg5SyQAAAAJ">Google Scholar</a> <span class="sep">/</span>
+            <a href="https://x.com/jisu_han__">X</a>
+          </div>
+          <details class="more-details bio-more"><summary>More about me</summary>
           <p>
             I obtained my Master's Degree in the Graduate School of AI at
             <a href="https://www.kaist.ac.kr/en/">KAIST</a>, in the
@@ -609,13 +625,6 @@
             I was fortunate to work with <a href="https://clvrai.com/web_lim/">Joseph Lim</a> and <a href="http://dyros.snu.ac.kr/team/jaeheung-park/">Jaeheung Park</a>.
           </p>
           </details>
-          <div class="links">
-            <a href="mailto:jshcdi@snu.ac.kr">Mail</a> <span class="sep">/</span>
-            <a href="https://github.com/JisuHann">Github</a> <span class="sep">/</span>
-            <a href="https://www.linkedin.com/in/jisu-han-/">LinkedIn</a> <span class="sep">/</span>
-            <a href="https://scholar.google.com/citations?hl=ko&user=WWg5SyQAAAAJ">Google Scholar</a> <span class="sep">/</span>
-            <a href="https://x.com/jisu_han__">X</a>
-          </div>
         </div>
         <div class="bio-photo">
           <a href="images/jisu.png"><img alt="Jisu Han" src="images/jisu.png"></a>
@@ -634,49 +643,43 @@
 
       <!-- ════════════════ Research ════════════════ -->
       <div id="research" class="section active">
-        <p class="section-intro">My research focuses on representing reusable skills, grounding them in context, and refining them through experience—with the goal of reliable, human-aware behavior in long-horizon tasks.</p>
+        <p class="section-intro">My research asks how robots can keep learning from their own experience, efficiently and reliably enough to coexist with people.</p>
         <details class="more-details research-details"><summary>More about my research questions</summary>
         <!-- ── Research Vision ── -->
         <p class="vision-thesis">
-          Inspired by the coexistence portrayed in <a href="https://en.wikipedia.org/wiki/Detroit:_Become_Human" target="_blank" rel="noopener">Detroit: Become Human</a>, I want to build cognitive systems that learn through experience and adapt to the people sharing their environment. I view <strong>skills</strong> as flexible abstractions that agents <strong>represent</strong>, <strong>ground</strong> in context, and <strong>update</strong> through experience. <strong>My central interest is how scene understanding can guide changes in a robot's motions and subgoals, enabling capable, predictable, and human-aware behavior throughout long-horizon tasks.</strong>
+          I want robots that can share homes and workplaces with people, the future imagined in <a href="https://en.wikipedia.org/wiki/Detroit:_Become_Human" target="_blank" rel="noopener">Detroit: Become Human</a> and <a href="https://en.wikipedia.org/wiki/Humans_(TV_series)" target="_blank" rel="noopener">Humans</a>. A robot like that cannot be finished in the lab. It has to keep learning after it is deployed, within the time and compute it actually has, and it has to stay safe and understandable to the people around it.
         </p>
-
-        <div class="loop-dia">
-          <div class="ld-card c-rep">
-            <div class="ld-title">① Representation</div>
-            <div class="ld-desc">What is a skill made of? — language, trajectory, policy, effect, and context</div>
-          </div>
-          <div class="ld-card c-ground">
-            <div class="ld-title">② Grounding</div>
-            <div class="ld-desc">How should a skill adapt to a new scene — and how should its people, objects, and activities shape the robot's motion?</div>
-          </div>
-          <div class="ld-card c-update">
-            <div class="ld-title">③ Update</div>
-            <div class="ld-desc">Can an agent recognize failures, then refine its skills or learn new ones through experience?</div>
-          </div>
-        </div>
-
         <p class="vision-thesis">
-          I study how LLMs, VLMs, and VLAs can connect scene understanding with adaptive action. Around people, the same task may require a robot to pause, change its approach, or revise a subgoal as the scene changes. Does context actually influence the motion a robot executes? I investigate how to evaluate this capability across tasks and embodiments, and how those evaluations can inform interpretable policies for long-horizon adaptation.
+          I study this as three questions and test them experimentally. I run VLM- and VLA-based policies in simulation and on real robots, and I measure the motion they execute, not only what they say about a scene.
         </p>
+
+        <ul class="rq-list">
+          <li><span class="thesis-tag axis t-evolve">RQ1 · Self-evolving</span> <strong>How can a robot keep improving when its skills and subgoals are intertwined?</strong> In a long task, revising one skill changes what the others have to do. I study how a robot can decide what to revise after a failure, and how to revise it without breaking the rest.</li>
+          <li><span class="thesis-tag axis t-eff">RQ2 · Efficiency</span> <strong>Can it improve in real time and at low cost?</strong> Adaptation should happen while the robot is acting, from a few trials and limited on-board compute. I look for updates that change only what is needed instead of retraining the whole policy.</li>
+          <li><span class="thesis-tag axis t-rel">RQ3 · Reliability</span> <strong>Can people and robots coexist?</strong> Safety: does the robot's motion fit what the people around it intend, beyond avoiding collisions? Interpretability: can its intent be checked, before and while it acts, well enough for people to trust it?</li>
+        </ul>
 
         <div class="goal-split">
-          <div class="goal-split-col">
-            <span class="eg-tag">🤖 Humanoid Cognition</span>
-            <span class="eg-desc">where I see this heading — a body that thinks and adapts for itself, sharing the spaces we live and work in.</span>
-            <div class="goal-collage">
-              <span class="gc-tile">🏠<small>household</small></span>
-              <span class="gc-tile">🏥<small>hospital</small></span>
-              <span class="gc-tile">📦<small>warehouse</small></span>
-              <span class="gc-tile">🚀<small>space</small></span>
-            </div>
+          <span class="eg-tag">🤖 Humanoid Cognition</span>
+          <span class="eg-desc">Where I want to take this in the future: robots that think and adapt for themselves alongside people, from homes and workplaces to space.</span>
+          <div class="goal-collage">
+            <figure class="gc-tile">
+              <span class="gc-emoji">🏠</span>
+              <img src="images/goal-household.jpg" alt="Detroit: Become Human: the android Markus playing chess with the painter Carl by a window" loading="lazy" onerror="this.remove()">
+              <figcaption>Household<small><em>Detroit: Become Human</em>: Markus (right) and Carl</small></figcaption>
+            </figure>
+            <figure class="gc-tile">
+              <span class="gc-emoji">🤝</span>
+              <img src="images/goal-work.jpg" alt="Humans: a waiter holding a plate while talking to a customer" loading="lazy" onerror="this.remove()">
+              <figcaption>Work<small><em>Humans</em>: a waiter and a customer</small></figcaption>
+            </figure>
+            <figure class="gc-tile">
+              <span class="gc-emoji">🚀</span>
+              <img src="images/goal-space.jpg" alt="Lost in Space: the Robot standing on a rocky ridge on an alien planet" loading="lazy" onerror="this.remove()">
+              <figcaption>Space<small><em>Lost in Space</em>: the Robot</small></figcaption>
+            </figure>
           </div>
-          <div class="goal-split-col goal-split-video">
-            <div class="video-embed">
-              <iframe src="https://www.youtube.com/embed/_gJtihSt6a4?start=17" title="Detroit: Become Human" frameborder="0" allowfullscreen></iframe>
-            </div>
-            <span class="video-caption">Detroit: Become Human — the coexistence I imagine</span>
-          </div>
+          <span class="goal-credit">Stills from <em>Detroit: Become Human</em> (Quantic Dream), <em>Humans</em> (Channel 4 / AMC) and <em>Lost in Space</em> (Netflix).</span>
         </div>
         </details>
       </div>
@@ -691,7 +694,7 @@
             <div class="paper-title">Benchmarking Obstacle-Conditioned Safety in Household Robot Navigation</div>
             <div class="paper-authors">Hyunwoong Bae*, <strong>Jisu Han*</strong>, Jiyeon Choi, Dohoon Kim, Taesup Moon</div>
             <div class="paper-venue">IROS SeMaNa Workshop 2026 (Semantic-Aware Mapping and Navigation)<br>CoRL SPAIS Workshop 2026 (The Science of Physical AI Safety)</div>
-            <div class="thesis-tags"><span class="thesis-tag axis t-ground">Grounding</span></div>
+            <div class="thesis-tags"><span class="thesis-tag axis t-rel">Reliability · Safety</span></div>
             <div class="paper-links">
               <details class="paper-tldr">
                 <summary>TL;DR</summary>
@@ -709,7 +712,7 @@
             <div class="paper-title">Option-aware Temporally Abstracted Value for Offline Goal-Conditioned Reinforcement Learning</div>
             <div class="paper-authors">Hongjoon Ahn*, Heewoong Choi*, <strong>Jisu Han*</strong>, Taesup Moon</div>
             <div class="paper-venue">NeurIPS 2025 <span class="award">Spotlight</span></div>
-            <div class="thesis-tags"><span class="thesis-tag axis t-rep">Representation</span></div>
+            <div class="thesis-tags"><span class="thesis-tag axis t-evolve">Self-evolving</span></div>
             <div class="paper-links">
               <details class="paper-tldr">
                 <summary>TL;DR</summary>
@@ -726,7 +729,7 @@
             <div class="paper-title">Hierarchical and Modular Network on Non-prehensile Manipulation in General Environments</div>
             <div class="paper-authors">Yoonyoung Cho*, Junhyek Han*, <strong>Jisu Han</strong>, Beomjoon Kim</div>
             <div class="paper-venue">RSS 2025</div>
-            <div class="thesis-tags"><span class="thesis-tag axis t-ground">Grounding</span><span class="thesis-tag axis t-rep">Representation</span></div>
+            <div class="thesis-tags"><span class="thesis-tag axis t-evolve">Self-evolving</span></div>
             <div class="paper-links">
               <details class="paper-tldr">
                 <summary>TL;DR</summary>
@@ -744,7 +747,7 @@
             <div class="paper-title">Adaptive visual abstraction via object token merging and pruning for efficient robot manipulation</div>
             <div class="paper-authors"><strong>Jisu Han</strong></div>
             <div class="paper-venue">CVPR Workshop 2024 (Causal and Object-Centric Representations for Robotics) <span class="award">Oral</span></div>
-            <div class="thesis-tags"><span class="thesis-tag axis t-ground">Grounding</span></div>
+            <div class="thesis-tags"><span class="thesis-tag axis t-eff">Efficiency</span></div>
             <div class="paper-links">
               <details class="paper-tldr">
                 <summary>TL;DR</summary>
@@ -762,7 +765,7 @@
             <div class="paper-title">Preference learning for guiding the tree search in continuous POMDPs</div>
             <div class="paper-authors">Jiyong Ahn, Sanghyeon Son, Dongryung Lee, <strong>Jisu Han</strong>, Dongwon Son, and Beomjoon Kim</div>
             <div class="paper-venue">CoRL 2023</div>
-            <div class="thesis-tags"><span class="thesis-tag axis t-ground">Grounding</span><span class="thesis-tag axis t-rep">Representation</span></div>
+            <div class="thesis-tags"><span class="thesis-tag axis t-rel">Reliability · Safety</span><span class="thesis-tag axis t-eff">Efficiency</span></div>
             <div class="paper-links">
               <details class="paper-tldr">
                 <summary>TL;DR</summary>
@@ -801,7 +804,7 @@
             <div class="paper-authors"><strong>Jisu Han</strong>, Chaehyun Song, Minjae Song, Hwancheol Kim, and Semin Ahn</div>
             <div class="paper-venue">2025 Fall Class Project</div>
             <div class="paper-desc">A robot that teaches chess in the physical world. Qwen3-VL-Thinking model for chess reasoning, and Isaac-Gr00T for action reasoning.</div>
-            <div class="thesis-tags"><span class="thesis-tag axis t-rep">Representation</span><span class="thesis-tag axis t-ground">Grounding</span><span class="thesis-tag modality">Language</span></div>
+            <div class="thesis-tags"><span class="thesis-tag modality">Language</span></div>
             <div class="paper-links">
               <a href="https://chain-culotte-70e.notion.site/1-Real-world-Chess-Robot-Teacher-27ffb979596d81f4a366d3dfc53976bc?source=copy_link">Notion</a>
               <a href="https://youtu.be/p1ADruJ302M?si=AuTkv1P1RxyiDSoP">Demo</a>
@@ -946,7 +949,7 @@
 
       <!-- ── Footer ── -->
       <footer style="text-align:center; padding:30px 0 10px; margin-top:20px; border-top:1px solid #eee; font-size:12px; color:#aaa;">
-        Last updated <time datetime="2026-11-02">November 2, 2026</time> &middot; &copy; 2026 Jisu Han. All rights reserved.
+        Last updated <time datetime="2026-12-27">December 27, 2026</time> &middot; &copy; 2026 Jisu Han. All rights reserved.
       </footer>
 
     </div><!-- /container -->
